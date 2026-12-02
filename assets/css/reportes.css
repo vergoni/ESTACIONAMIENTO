@@ -1,0 +1,85 @@
+/* ONI ESTACIONAMIENTO - Reportes y estadisticas */
+.dashboard-content {
+    --report-panel: #101827;
+    --report-border: #233149;
+    --report-accent: #38bdf8;
+    --report-muted: #94a3b8;
+    --report-text: #e2e8f0;
+    min-width: 0;
+}
+.filtros-reportes .form-label {
+    color: var(--report-muted);
+    font-size: .83rem;
+    font-weight: 600;
+    margin-bottom: .45rem;
+}
+.filtros-reportes .form-control,
+.filtros-reportes .form-select {
+    background-color: #080d17;
+    border: 1px solid var(--report-border);
+    color: var(--report-text);
+    min-height: 43px;
+    border-radius: 9px;
+    transition: border-color .15s, box-shadow .15s;
+}
+.filtros-reportes .form-control:focus,
+.filtros-reportes .form-select:focus {
+    border-color: var(--report-accent);
+    box-shadow: 0 0 0 3px #38bdf81a;
+}
+.filtros-reportes input[type=date] { color-scheme: dark; }
+.filtros-reportes .btn { border-radius: 9px; padding: .6rem 1rem; font-weight: 600; }
+.filtros-reportes .btn-info { background: #38bdf8; border-color: #38bdf8; color: #080d17; }
+.filtros-reportes .btn-info:hover { background: #7dd3fc; border-color: #7dd3fc; }
+.dashboard-content .stat-card { height: 100%; min-height: 138px; overflow-wrap: anywhere; }
+.dashboard-content .stat-card h2 { font-size: clamp(1.15rem, 2vw, 1.8rem); font-variant-numeric: tabular-nums; }
+.dashboard-content .stat-card p { color: var(--report-muted); font-size: .85rem; margin: .65rem 0 .35rem; }
+.dashboard-content .stat-card > .bi { font-size: 1.4rem; }
+.dashboard-content .stat-card.green > .bi { color: #4ade80; }
+.dashboard-content .stat-card.blue > .bi { color: #38bdf8; }
+.dashboard-content .stat-card.purple > .bi { color: #c084fc; }
+.dashboard-content .stat-card.yellow > .bi { color: #fbbf24; }
+.periodo-reporte {
+    background: #080d17;
+    border: 1px solid var(--report-border);
+    border-left: 3px solid var(--report-accent);
+    border-radius: 10px;
+    padding: 1.15rem;
+    height: 100%;
+}
+.periodo-reporte small { color: var(--report-muted); }
+.periodo-reporte h3 { color: #4ade80; font-size: clamp(1.15rem, 2vw, 1.65rem); margin: .45rem 0 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.grafica-reporte { position: relative; width: 100%; min-width: 0; padding: .35rem 0; }
+.grafica-reporte canvas { display: block; max-width: 100%; }
+.dashboard-content .panel-heading { flex-wrap: wrap; gap: .6rem; }
+.dashboard-content .panel-heading h2 { font-size: 1.05rem; }
+.dashboard-content .panel-heading span, .dashboard-content .panel > p.small, #avisoGraficas { color: var(--report-muted); }
+#avisoGraficas:empty { display: none; }
+.dashboard-content .table-responsive { border: 1px solid var(--report-border); border-radius: 10px; scrollbar-color: #334155 #080d17; }
+.tabla-reportes {
+    --bs-table-bg: #101827;
+    --bs-table-color: #e2e8f0;
+    --bs-table-border-color: #233149;
+    --bs-table-hover-bg: #17263b;
+    --bs-table-hover-color: #f1f5f9;
+    margin-bottom: 0;
+    font-size: .82rem;
+    vertical-align: middle;
+}
+.tabla-reportes thead th { background: #0b1220; color: #94a3b8; font-size: .72rem; text-transform: uppercase; letter-spacing: .035em; white-space: nowrap; }
+.tabla-reportes th, .tabla-reportes td { padding: .85rem .8rem; }
+.tabla-reportes td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tabla-reportes td:first-child { color: #7dd3fc; font-weight: 600; }
+.tabla-reportes td small { color: #94a3b8; }
+.tabla-reportes .btn { border-radius: 7px; }
+.tabla-reportes .btn:hover { color: #080d17; }
+.dashboard-content .alert-warning { background: #fbbf2412; border-color: #fbbf2450; color: #fde68a; }
+@media (max-width: 575.98px) {
+    .dashboard-content .stat-card { min-height: 120px; padding: .85rem; }
+    .filtros-reportes .col-12.d-flex > .btn { flex: 1 1 auto; }
+    .dashboard-content .panel-heading h2 { font-size: .95rem; }
+    .periodo-reporte { padding: .85rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .filtros-reportes .form-control, .filtros-reportes .form-select { transition: none; }
+}

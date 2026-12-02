@@ -1,0 +1,50 @@
+/* ONI ESTACIONAMIENTO - Control vehicular */
+.dashboard-content .panel { background:#101827; border:1px solid #233149; border-radius:16px; padding:22px; }
+.dashboard-content .panel-heading { margin-bottom:20px; }
+.dashboard-content .panel-heading h2 { font-size:1.15rem; color:#e2e8f0; margin:0; font-weight:650; }
+.mapa-espacios .espacio-registro { background:#080d17; height:100%; min-height:112px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; border-radius:12px!important; transition:background .18s,border-color .18s; }
+.espacio-registro div { font-weight:700; letter-spacing:.04em; color:#e2e8f0; }
+.espacio-registro small { font-size:.75rem; }
+.espacio-registro[data-estado="Disponible"] { color:#86efac; border-color:#22c55e80!important; background:#22c55e0d; }
+.espacio-registro[data-estado="Ocupado"] { color:#fca5a5; border-color:#ef444480!important; background:#ef44440d; }
+.espacio-registro[data-estado="Mantenimiento"] { color:#fde047; border-color:#eab30880!important; background:#eab3080d; }
+.espacio-registro:hover { background:#17263b; }
+.dashboard-content .panel .btn-primary, #modalEntrada .btn-primary, #modalConfirmarRegistro .btn-primary { background:#0369a1; border:1px solid #38bdf8; color:white; border-radius:9px; font-weight:600; padding:9px 16px; }
+.dashboard-content .panel .btn-primary:hover, #modalEntrada .btn-primary:hover, #modalConfirmarRegistro .btn-primary:hover { background:#075985; box-shadow:0 0 12px #38bdf840; }
+#buscarRegistro,#filtroRegistro,#filtroPago,#modalEntrada .form-control { background-color:#080d17; color:#e2e8f0; border:1px solid #334155; border-radius:9px; min-height:42px; }
+#buscarRegistro::placeholder { color:#94a3b8; }
+#buscarRegistro:focus,#filtroRegistro:focus,#filtroPago:focus,#modalEntrada .form-control:focus { border-color:#38bdf8; box-shadow:0 0 0 3px #38bdf820; }
+.dashboard-content .table-responsive { border:1px solid #233149; border-radius:12px; }
+.tabla-registros { --bs-table-bg:#101827; --bs-table-color:#e2e8f0; --bs-table-border-color:#233149; --bs-table-hover-bg:#17263b; --bs-table-hover-color:#f8fafc; margin:0; min-width:1100px; }
+.tabla-registros th { background:#0b1220; color:#94a3b8; font-size:.76rem; text-transform:uppercase; letter-spacing:.05em; padding:15px; white-space:nowrap; }
+.tabla-registros td { padding:14px 15px; vertical-align:middle; white-space:nowrap; }
+#listaRegistros td:first-child { color:#38bdf8; font-weight:700; }
+#listaRegistros td small { color:#94a3b8; font-weight:400; }
+#listaRegistros td:nth-child(4),#listaRegistros td:nth-child(5),#listaRegistros td:nth-child(6) { font-variant-numeric:tabular-nums; }
+#listaRegistros td:nth-child(6) { color:#86efac; font-weight:700; }
+#listaRegistros tr[data-pago="Pagado"] td:nth-child(7),#listaRegistros tr[data-estado="Finalizado"] td:nth-child(8) { color:#86efac; font-weight:600; }
+#listaRegistros tr[data-pago="Pendiente"] td:nth-child(7) { color:#fde047; font-weight:600; }
+#listaRegistros tr[data-pago="Cancelado"] td:nth-child(7),#listaRegistros tr[data-estado="Cancelado"] td:nth-child(8) { color:#fca5a5; }
+#listaRegistros tr[data-estado="Activo"] td:nth-child(8) { color:#7dd3fc; }
+#listaRegistros .btn { width:34px; height:34px; display:inline-flex; align-items:center; justify-content:center; border-radius:8px; transition:background .18s,transform .18s; }
+#listaRegistros .btn:hover { transform:translateY(-2px); }
+#listaRegistros tr[hidden] { display:none!important; }
+#sinRegistros td { padding:28px 16px; color:#94a3b8!important; font-weight:400!important; }
+#modalEntrada,#modalConfirmarRegistro,#modalDetalle { --bs-modal-bg:#101827; --bs-modal-color:#e2e8f0; --bs-modal-border-color:#334155; --bs-modal-header-border-color:#233149; --bs-modal-footer-border-color:#233149; --bs-modal-border-radius:16px; }
+.modal-oni { box-shadow:0 20px 70px #0009; }
+.modal-oni .modal-header,.modal-oni .modal-body,.modal-oni .modal-footer { padding:20px; }
+.modal-oni .modal-title { color:#38bdf8; font-size:1.2rem; }
+.modal-oni .form-label { color:#cbd5e1; font-weight:600; }
+.modal-oni .small { color:#94a3b8; line-height:1.6; }
+.modal-oni .btn-secondary { background:#1e293b; border-color:#475569; border-radius:9px; }
+#mensajeConfirmarRegistro { line-height:1.65; overflow-wrap:anywhere; }
+#botonConfirmarRegistro { border-radius:9px; font-weight:600; }
+#modalDetalle .modal-dialog { max-width:620px; }
+#detalleRegistro { margin-bottom:0; font-size:.9rem; }
+#detalleRegistro dt,#detalleRegistro dd { padding-top:8px; padding-bottom:8px; border-bottom:1px solid #233149; margin-bottom:0; overflow-wrap:anywhere; }
+#detalleRegistro dt { color:#94a3b8; font-weight:500; }
+#detalleRegistro dd { color:#e2e8f0; font-variant-numeric:tabular-nums; }
+.dashboard-content .alert-success { background:#14532d55; color:#86efac; border-color:#22c55e55; }
+.dashboard-content .alert-danger { background:#7f1d1d55; color:#fca5a5; border-color:#ef444455; }
+@media(max-width:576px) { .dashboard-content .panel { padding:14px; } .dashboard-content .panel-heading .btn-primary { width:100%; } .mapa-espacios .espacio-registro { min-height:100px; } #modalDetalle .modal-dialog { margin:8px; } }
+@media(prefers-reduced-motion:reduce) { .espacio-registro,#listaRegistros .btn { transition:none; } #listaRegistros .btn:hover { transform:none; } }

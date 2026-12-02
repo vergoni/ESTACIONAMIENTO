@@ -1,0 +1,61 @@
+/* ONI ESTACIONAMIENTO - Gestion de clientes */
+.dashboard-content { --cliente-panel: #101827; --cliente-border: #233149; --cliente-blue: #38bdf8; }
+.dashboard-content .panel { background: var(--cliente-panel); border: 1px solid var(--cliente-border); border-radius: 16px; padding: 22px; }
+.dashboard-content .panel-heading { align-items: center; margin-bottom: 20px; }
+.dashboard-content .panel-heading h5 { color: #e2e8f0; margin: 0; font-weight: 650; }
+.dashboard-content .panel .btn-primary, #modalCliente .btn-primary { background: linear-gradient(135deg,#0369a1,#0284c7); border: 1px solid #38bdf8; color: white; border-radius: 9px; font-weight: 600; padding: 9px 16px; }
+.dashboard-content .panel .btn-primary:hover, #modalCliente .btn-primary:hover { background: #0369a1; box-shadow: 0 0 16px #38bdf840; }
+#buscarCliente, #filtroTipo, #filtroEstado, #modalCliente .form-control, #modalCliente .form-select { background-color: #080d17; color: #e2e8f0; border: 1px solid #334155; border-radius: 9px; min-height: 42px; }
+#buscarCliente { flex: 1 1 220px; max-width: none; }
+#buscarCliente::placeholder { color: #94a3b8; }
+#buscarCliente:focus, #filtroTipo:focus, #filtroEstado:focus, #modalCliente .form-control:focus, #modalCliente .form-select:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px #38bdf820; }
+.dashboard-content .table-responsive { border: 1px solid #233149; border-radius: 12px; }
+.dashboard-content .table { --bs-table-bg: #101827; --bs-table-color: #e2e8f0; --bs-table-border-color: #233149; --bs-table-hover-bg: #17263b; --bs-table-hover-color: #f8fafc; margin: 0; min-width: 760px; }
+.dashboard-content .table th { background: #0b1220; color: #94a3b8; font-size: .76rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 650; padding: 15px; white-space: nowrap; }
+.dashboard-content .table td { padding: 14px 15px; }
+#listaClientes td:first-child { color: #38bdf8; font-weight: 700; }
+
+#listaClientes .badge { padding: 7px 12px; border-radius: 20px; font-weight: 600; }
+#listaClientes .text-bg-success { background: #22c55e20 !important; color: #86efac !important; border: 1px solid #22c55e55; }
+#listaClientes .text-bg-secondary { background: #64748b20 !important; color: #cbd5e1 !important; border: 1px solid #64748b55; }
+#listaClientes .btn { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; transition: background .18s, box-shadow .18s, transform .18s; }
+#listaClientes .btn:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 0 12px currentColor; }
+#listaClientes .btn:disabled { opacity: .35; }
+#sinClientes { padding: 28px 16px; text-align: center; color: #94a3b8; margin: 0; }
+#listaClientes tr[hidden], #sinClientes[hidden] { display: none !important; }
+#modalCliente, #modalConfirmar { --bs-modal-bg: #101827; --bs-modal-color: #e2e8f0; --bs-modal-border-color: #334155; --bs-modal-header-border-color: #233149; --bs-modal-footer-border-color: #233149; --bs-modal-border-radius: 16px; }
+#modalCliente .modal-content, #modalConfirmar .modal-content { box-shadow: 0 20px 70px #0009; }
+#modalCliente .modal-header, #modalConfirmar .modal-header { padding: 20px; }
+#modalCliente .modal-body, #modalConfirmar .modal-body { padding: 22px; }
+#modalCliente .modal-footer, #modalConfirmar .modal-footer { padding: 16px 20px; }
+#tituloCliente { color: #38bdf8; }
+#modalCliente .form-label { font-weight: 600; color: #cbd5e1; }
+#modalCliente .btn-secondary, #modalConfirmar .btn-secondary { background: #1e293b; border-color: #475569; color: #e2e8f0; border-radius: 9px; }
+#mensajeConfirmar { line-height: 1.65; margin: 0; overflow-wrap: anywhere; }
+#botonConfirmar { border-radius: 9px; font-weight: 600; }
+.dashboard-content .alert-success { background: #14532d55; color: #86efac; border-color: #22c55e55; }
+.dashboard-content .alert-danger { background: #7f1d1d55; color: #fca5a5; border-color: #ef444455; }
+@media (max-width: 576px) { .dashboard-content .panel { padding: 14px; } #buscarCliente, #filtroTipo, #filtroEstado { width: 100% !important; max-width: none; } .dashboard-content .panel-heading .btn-primary { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { #listaClientes .btn { transition: none; } #listaClientes .btn:hover { transform: none; } }
+
+
+/* Client-specific details */
+#listaClientes td small { display: block; color: #94a3b8; font-size: .76rem; font-weight: 400; }
+#listaClientes td:nth-child(3) > div { padding: 4px 0; }
+#listaClientes tr[data-estado="Activo"] td:nth-child(4) { color: #86efac; font-weight: 600; }
+#listaClientes tr[data-estado="Inactivo"] td:nth-child(4) { color: #94a3b8; }
+#listaClientes td:last-child { min-width: 200px; }
+.modal-oni { background: #101827; color: #e2e8f0; border: 1px solid #334155; border-radius: 16px; box-shadow: 0 20px 70px #0009; color-scheme: dark; }
+.modal-oni .modal-header, .modal-oni .modal-footer { border-color: #233149; padding: 18px 20px; }
+.modal-oni .modal-body { padding: 22px; }
+.modal-oni .modal-header h5 { color: #38bdf8; margin: 0; }
+.modal-oni .form-control, .modal-oni .form-select { background-color: #080d17; color: #e2e8f0; border: 1px solid #334155; border-radius: 9px; min-height: 42px; }
+.modal-oni .form-control:focus, .modal-oni .form-select:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px #38bdf820; }
+.modal-oni .form-label { width: 100%; color: #cbd5e1; font-weight: 600; }
+.modal-oni .btn-primary { background: linear-gradient(135deg,#0369a1,#0284c7); border-color: #38bdf8; border-radius: 9px; }
+#vehiculoInicial { border: 1px solid #334155; border-radius: 12px; padding: 16px; margin-top: 12px; }
+#vehiculoInicial legend { float: none; width: auto; padding: 0 8px; color: #38bdf8; }
+#codigoCliente { font-family: monospace; font-size: .85rem; }
+#datosPensionado[hidden], #vehiculoInicial[hidden] { display: none !important; }
+#buscarCliente, #filtroTipo, #filtroEstado { color-scheme: dark; }
+@media (max-width: 576px) { .dashboard-content .panel-heading { flex-wrap: wrap; gap: 12px; } .modal-oni .modal-body { padding: 16px; } }

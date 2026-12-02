@@ -1,0 +1,90 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+/* ONI ESTACIONAMIENTO / Noir glass. Screen only: printed tickets remain unchanged. */
+@media screen {
+:root { --background:#000; --panel:rgba(255,255,255,.035); --border:#555; --primary:#f5f5f5; --text:#f5f5f5; --muted:#b6b6b6; --oni-glass:rgba(255,255,255,.035); --oni-light:inset 0 0 0 2px #000, inset 0 0 0 3px rgba(255,255,255,.55), 0 0 12px rgba(255,255,255,.13); }
+body, body.login-body, body.cliente-body, .main-content { background:#000!important; color:#f5f5f5; color-scheme:dark; }
+body .sidebar, body .topbar, body .login-card, body .dashboard-content .panel, body .dashboard-content .stat-card, body .modal-content, body .dropdown-menu, body .card:not(.ticket-imprimible), body .tab-pane.active { background:var(--oni-glass)!important; border:1px solid rgba(255,255,255,.85)!important; box-shadow:var(--oni-light)!important; color:#f5f5f5; }
+body .sidebar { border-radius:0 14px 14px 0; background:rgba(10,10,10,.91)!important; }
+body .topbar { border-radius:0 0 12px 12px; background:rgba(10,10,10,.72)!important; }
+body .modal-content, body .dropdown-menu { background:rgba(18,18,18,.78)!important; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
+body .modal-backdrop.show { opacity:.72; }
+body .modal-header, body .modal-footer { border-color:#555!important; }
+body .menu-link.active, body .menu-link:not(.disabled):hover, body .nav-tabs .nav-link.active, body .nav-pills .nav-link.active { background:rgba(255,255,255,.08)!important; color:#fff!important; border:1px solid #ddd!important; box-shadow:var(--oni-light)!important; }
+body .menu-link:not(.active) { border:1px solid transparent; }
+body .nav-tabs { border-color:#777; }
+body .nav-tabs .nav-link { color:#ddd; background:transparent; border-color:transparent; }
+body .brand h1 span, body .sidebar-brand span, body .section-tag, body .panel-heading h5, body .modal-header h5 { color:#fff!important; text-shadow:0 0 9px #ffffff35; }
+body .dashboard-content .table-responsive { border:1px solid #555!important; background:transparent!important; }
+body .table { --bs-table-bg:transparent!important; --bs-table-color:#eee!important; --bs-table-border-color:#383838!important; --bs-table-hover-bg:rgba(255,255,255,.07)!important; --bs-table-striped-bg:rgba(255,255,255,.025)!important; }
+body .table thead th { background:rgba(255,255,255,.055)!important; color:#ddd!important; }
+body .form-control, body .form-select { background-color:rgba(255,255,255,.045)!important; border-color:#777!important; color:#fff!important; }
+body .form-control::placeholder { color:#aaa!important; }
+body .form-control:focus, body .form-select:focus { border-color:#fff!important; box-shadow:0 0 0 2px #ffffff30!important; }
+body select option { background:#151515; color:#fff; }
+body .btn-primary, body .btn-info, body .btn-login { background:rgba(255,255,255,.08)!important; border:1px solid #eee!important; color:#fff!important; box-shadow:inset 0 0 0 2px #000, inset 0 0 0 3px #ffffff50!important; }
+body .btn-primary:hover, body .btn-info:hover, body .btn-login:hover { background:#292929!important; box-shadow:0 0 12px #ffffff40!important; }
+body .btn-outline-info { color:#eee!important; border-color:#aaa!important; }
+body .btn-outline-info:hover { background:#ffffff15!important; }
+body .cliente-estancia, body .cliente-vehiculo, body .scanner-stage, body .scanner-result, body .espacio-card, body .espacio-registro, body .parking-space { background:rgba(255,255,255,.035)!important; box-shadow:inset 0 0 0 2px #000, inset 0 0 0 3px #ffffff30; }
+body .user-avatar { background:#ffffff12!important; color:#fff!important; }
+body .dashboard-content .text-muted, body .dashboard-content .text-secondary, body .dashboard-content small, body .subtitle { color:#b6b6b6!important; }
+body .progress { background:#333!important; }
+body :focus-visible { outline:2px solid #fff; outline-offset:3px; }
+body #listaClientes .btn { flex-shrink:0; }
+@media (prefers-reduced-motion:reduce) { body .stat-card, body .menu-link, body .btn { transition:none!important; } }
+}
+
+/* Noir v2: typography and individual sidebar light accents. */
+@media screen {
+body, body button, body input, body select, body textarea { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif !important; }
+body .sidebar .menu-link { --menu-light:#fff; transition:border-color .18s ease, box-shadow .18s ease; background:transparent!important; color:#fff!important; }
+body .sidebar .menu-link i, body .sidebar .menu-link span { color:inherit!important; }
+body .sidebar .menu-link.active { border-color:#eee!important; box-shadow:inset 0 0 0 2px #000,inset 0 0 0 3px #aaa,0 0 8px #ffffff25!important; }
+body .sidebar .menu-link:not(.disabled):is(:hover,:focus-visible) { background:transparent!important; color:#fff!important; border-color:var(--menu-light)!important; box-shadow:inset 0 0 0 2px #000,inset 0 0 0 3px var(--menu-light),0 0 9px var(--menu-light)!important; }
+body .sidebar .menu-link.logout-link { --menu-light:#ef4444; }
+body .sidebar .menu-link[href$="/admin/index.php"] { --menu-light:#38bdf8; }
+body .sidebar .menu-link[href$="/admin/registros.php"] { --menu-light:#a78bfa; }
+body .sidebar .menu-link[href$="/admin/espacios.php"] { --menu-light:#34d399; }
+body .sidebar .menu-link[href$="/admin/clientes.php"] { --menu-light:#f472b6; }
+body .sidebar .menu-link[href$="/admin/operadores.php"] { --menu-light:#fb923c; }
+body .sidebar .menu-link[href$="/admin/turnos.php"] { --menu-light:#facc15; }
+body .sidebar .menu-link[href$="/admin/tarifas.php"] { --menu-light:#2dd4bf; }
+body .sidebar .menu-link[href$="/admin/descuentos.php"] { --menu-light:#c084fc; }
+body .sidebar .menu-link[href$="/admin/escaner.php"] { --menu-light:#60a5fa; }
+body .sidebar .menu-link[href$="/admin/reportes.php"] { --menu-light:#a3e635; }
+body .sidebar .menu-link[href$="/admin/bitacora.php"] { --menu-light:#e879f9; }
+body .sidebar .menu-link[href$="/admin/pagos.php"] { --menu-light:#fda4af; }
+body .sidebar .menu-link[href$="/admin/tickets.php"] { --menu-light:#22d3ee; }
+body .sidebar .menu-link[href$="/operador/index.php"] { --menu-light:#67e8f9; }
+body .sidebar .menu-link[href$="/operador/asistencia.php"] { --menu-light:#bef264; }
+body .sidebar .menu-link[href$="/operador/registros.php"] { --menu-light:#818cf8; }
+body .sidebar .menu-link[href$="/operador/tickets.php"] { --menu-light:#fbbf24; }
+body .sidebar .menu-link[href$="/operador/reportes.php"] { --menu-light:#fb7185; }
+body .sidebar .menu-link[href$="/cliente/index.php"] { --menu-light:#93c5fd; }
+body .sidebar .menu-link[href$="/cliente/credencial.php"] { --menu-light:#d8b4fe; }
+body .sidebar .menu-link[href$="/cliente/vehiculos.php"] { --menu-light:#5eead4; }
+body .sidebar .menu-link[href$="/cliente/estacionamiento.php"] { --menu-light:#86efac; }
+body .sidebar .menu-link[href$="/cliente/pagos.php"] { --menu-light:#fdba74; }
+body .sidebar .menu-link[href$="/cliente/tickets.php"] { --menu-light:#f9a8d4; }
+body .sidebar .menu-link[href$="/cliente/historial.php"] { --menu-light:#fde047; }
+@media (prefers-reduced-motion:reduce) { body .sidebar .menu-link { transition:none!important; } }
+}
+
+@media screen {
+body .oni-dust { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; }
+body .main-content { background:transparent!important; position:relative; }
+body .login-container { position:relative; z-index:1; }
+body .sidebar { background:rgba(10,10,10,.72)!important; }
+body .sidebar-brand h2 { font-size:clamp(12px,1.15vw,17px)!important; letter-spacing:.025em!important; overflow-wrap:anywhere; }
+body .brand h1 { font-size:clamp(23px,5vw,46px)!important; letter-spacing:.055em!important; overflow-wrap:anywhere; }
+body .sidebar-brand small { overflow-wrap:anywhere; }
+}
+@media print { .oni-dust { display:none!important; } }
+
+@media screen {
+body { isolation:isolate; }
+body .oni-dust { position:fixed!important; inset:0!important; display:block!important; width:100vw!important; height:100vh!important; z-index:-1!important; pointer-events:none!important; opacity:1!important; }
+body .main-content, body .dashboard-content, body .login-container { background:transparent!important; }
+body .sidebar { background:rgba(10,10,10,.35)!important; }
+body .topbar { background:rgba(10,10,10,.45)!important; }
+}

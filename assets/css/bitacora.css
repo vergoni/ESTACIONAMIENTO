@@ -1,0 +1,31 @@
+/* ONI ESTACIONAMIENTO - Bitacora */
+.filtros-bitacora .form-label { color: #94a3b8; font-size: .86rem; font-weight: 600; }
+.filtros-bitacora .form-control,
+.filtros-bitacora .form-select { background-color: #080d17; border: 1px solid #334155; color: #e2e8f0; min-height: 42px; border-radius: 9px; }
+.filtros-bitacora .form-control::placeholder { color: #94a3b8; }
+.filtros-bitacora .form-control:focus,
+.filtros-bitacora .form-select:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56,189,248,.12); }
+.filtros-bitacora .btn { border-radius: 9px; padding: 9px 18px; font-weight: 600; }
+.filtros-bitacora .btn-info { background: #38bdf8; border-color: #38bdf8; color: #082033; }
+.filtros-bitacora .btn-info:hover { background: #7dd3fc; border-color: #7dd3fc; }
+.tabla-bitacora { --bs-table-bg: transparent; --bs-table-color: #e2e8f0; --bs-table-border-color: #233149; --bs-table-hover-bg: #172438; --bs-table-hover-color: #f8fafc; margin-bottom: 1rem; font-size: .88rem; }
+.tabla-bitacora th { background: #172235; color: #94a3b8; font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; padding: 14px 12px; }
+.tabla-bitacora td { padding: 14px 12px; vertical-align: middle; }
+.tabla-bitacora td:nth-child(2) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tabla-bitacora td small { color: #94a3b8; }
+.tabla-bitacora .badge { font-size: .76rem; font-weight: 600; padding: 7px 10px; white-space: normal; text-align: left; border: 1px solid transparent; }
+.tabla-bitacora .text-bg-success { background: rgba(74,222,128,.12)!important; color: #86efac!important; border-color: rgba(74,222,128,.25); }
+.tabla-bitacora .text-bg-warning { background: rgba(251,191,36,.12)!important; color: #fcd34d!important; border-color: rgba(251,191,36,.25); }
+.tabla-bitacora .text-bg-danger { background: rgba(251,113,133,.12)!important; color: #fda4af!important; border-color: rgba(251,113,133,.25); }
+.tabla-bitacora .text-bg-info { background: rgba(56,189,248,.12)!important; color: #7dd3fc!important; border-color: rgba(56,189,248,.25); }
+.tabla-bitacora .btn { white-space: nowrap; border-radius: 8px; }
+.panel:has(.tabla-bitacora) .panel-heading span, .panel:has(.tabla-bitacora) nav { color: #94a3b8; font-size: .85rem; }
+#modalBitacora .modal-content { background: #101827; color: #e2e8f0; border: 1px solid #334155; border-radius: 16px; }
+#modalBitacora .modal-header, #modalBitacora .modal-footer { border-color: #233149; padding: 18px 22px; }
+#modalBitacora .modal-title { color: #7dd3fc; }
+#detalleBitacora { padding: 22px; overflow-wrap: anywhere; }
+#detalleBitacora dt { color: #94a3b8; font-size: .8rem; }
+#detalleBitacora dd { color: #e2e8f0; margin-bottom: 14px; white-space: pre-wrap; }
+#detalleBitacora .detalle-item { background: #080d17; border: 1px solid #233149; border-radius: 9px; padding: 12px; margin-bottom: 10px; }
+#detalleBitacora .detalle-item small { color: #94a3b8; display: block; }
+@media(max-width: 576px) { .tabla-bitacora { min-width: 660px; } .filtros-bitacora .btn { flex: 1; } #modalBitacora .modal-body { padding: 16px; } }

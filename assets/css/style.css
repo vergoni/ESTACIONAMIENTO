@@ -1,0 +1,124 @@
+
+* {
+    box-sizing: border-box;
+}
+
+.login-body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    color: #f1f5f9;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            #142c50 0%,
+            transparent 55%
+        ),
+        #060b14;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 440px;
+    padding: 25px;
+}
+
+.brand {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.brand h1 {
+    font-size: 46px;
+    font-weight: 800;
+    letter-spacing: 5px;
+}
+
+.brand h1 span {
+    color: #38bdf8;
+    text-shadow: 0 0 25px #38bdf850;
+}
+
+.brand p {
+    color: #94a3b8;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.login-card {
+    background: #0d1524;
+    border: 1px solid #23334d;
+    border-radius: 20px;
+    padding: 32px;
+
+    box-shadow:
+        0 20px 60px #00000060;
+}
+
+.login-card h2 {
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.subtitle {
+    color: #94a3b8;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.form-label {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.form-control {
+    background: #080f1c;
+    border: 1px solid #334155;
+    color: white;
+    padding: 13px;
+    border-radius: 9px;
+}
+
+.form-control::placeholder {
+    color: #64748b;
+}
+
+.form-control:focus {
+    background: #080f1c;
+    color: white;
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px #38bdf820;
+}
+
+.btn-login {
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #0284c7
+    );
+
+    color: white;
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.btn-login:hover {
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px #2563eb50;
+}
+
+footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #64748b;
+    font-size: 12px;
+}

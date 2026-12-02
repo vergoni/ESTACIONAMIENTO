@@ -1,0 +1,264 @@
+
+/* BOTON NUEVO ESPACIO */
+
+.btn-nuevo {
+    background: linear-gradient(135deg, #2563eb, #0284c7);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.btn-nuevo:hover {
+    color: white;
+    box-shadow: 0 0 18px #2563eb50;
+}
+
+.btn-nuevo:disabled {
+    background: #2563eb;
+    color: white;
+    opacity: .5;
+}
+
+/* DISTRIBUCION DE ESPACIOS */
+
+.espacios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 18px;
+}
+
+/* TARJETAS */
+
+.espacio-card {
+    --accent: #4ade80;
+
+    position: relative;
+    background: #0a1220;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    transition: transform .2s, border-color .2s;
+}
+
+.espacio-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+.espacio-card.disponible {
+    --accent: #4ade80;
+}
+
+.espacio-card.ocupado {
+    --accent: #38bdf8;
+}
+
+.espacio-card.mantenimiento {
+    --accent: #fbbf24;
+}
+
+/* ENCABEZADO */
+
+.espacio-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.espacio-header span {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #64748b;
+}
+
+.espacio-header i {
+    font-size: 8px;
+    color: var(--accent);
+    filter: drop-shadow(0 0 5px var(--accent));
+}
+
+.espacio-card h2 {
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* ICONO CENTRAL */
+
+.espacio-icono {
+    height: 95px;
+    display: grid;
+    place-items: center;
+}
+
+.espacio-icono i {
+    color: var(--accent);
+    font-size: 48px;
+}
+
+/* ESTADO */
+
+.espacio-estado {
+    display: inline-block;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 11px;
+}
+
+/* BOTONES DE ACCION */
+
+.espacio-acciones {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+    padding-top: 15px;
+    border-top: 1px solid #233149;
+}
+
+.accion {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #233149;
+    border-radius: 8px;
+    background: #101827;
+    transition: .2s ease;
+}
+
+.accion.editar {
+    color: #38bdf8;
+}
+
+.accion.mantenimiento {
+    color: #fbbf24;
+}
+
+.accion.eliminar {
+    color: #f87171;
+}
+
+.accion:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: currentColor;
+}
+
+.accion:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* PANTALLAS PEQUEÑAS */
+
+@media (max-width: 576px) {
+
+    .espacios-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .espacio-card {
+        padding: 12px;
+    }
+
+    .espacio-header span {
+        font-size: 7px;
+        letter-spacing: 0;
+    }
+
+    .espacio-acciones {
+        gap: 5px;
+    }
+}
+
+/* MODAL ONI ESTACIONAMIENTO */
+
+.modal-oni {
+    background: #101827;
+    color: #e2e8f0;
+    border: 1px solid #233149;
+    border-radius: 15px;
+    box-shadow: 0 0 35px #00000080;
+}
+
+.modal-oni .modal-header {
+    border-bottom: 1px solid #233149;
+    padding: 20px;
+}
+
+.modal-oni .modal-title {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.modal-oni .modal-title i {
+    color: #38bdf8;
+    margin-right: 8px;
+}
+
+.modal-oni .modal-body {
+    padding: 24px;
+}
+
+.modal-oni .form-label {
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+.modal-oni .form-control,
+.modal-oni .form-select {
+    background-color: #080d17;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+    color-scheme: dark;
+}
+
+.modal-oni .form-control::placeholder {
+    color: #64748b;
+}
+
+.modal-oni .form-control:focus,
+.modal-oni .form-select:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px #38bdf820;
+}
+
+.form-help {
+    display: block;
+    color: #64748b;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+.modal-oni .modal-footer {
+    border-top: 1px solid #233149;
+    padding: 18px;
+}
+
+.btn-cancelar {
+    background: #1e293b;
+    color: #94a3b8;
+    border: 1px solid #334155;
+    font-size: 13px;
+    padding: 10px 18px;
+}
+
+.btn-cancelar:hover {
+    background: #334155;
+    color: white;
+}
+
+.modal-backdrop.show {
+    opacity: .8;
+}
+

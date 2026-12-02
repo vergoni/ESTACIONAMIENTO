@@ -1,0 +1,30 @@
+/* ONI ESTACIONAMIENTO - Escaner QR */
+.scanner-panel { min-width: 0; }
+.scanner-stage { position: relative; isolation: isolate; min-height: 280px; overflow: hidden; border: 1px solid #233149; border-radius: 16px; background: #030711; display: grid; place-items: center; }
+#lectorQr { width: 100%; max-width: 640px; min-width: 0; }
+#lectorQr video, #lectorQr canvas, #lectorQr img { max-width: 100%; height: auto; }
+.scanner-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #94a3b8; pointer-events: none; }
+.scanner-placeholder i { color: #38bdf8; }
+.scanner-placeholder p { margin: 0; font-size: .9rem; }
+.scanner-placeholder::before { content: ''; position: absolute; width: min(72%, 230px); aspect-ratio: 1; border: 2px solid #38bdf8; border-radius: 18px; box-shadow: 0 0 22px #38bdf826, inset 0 0 22px #38bdf812; }
+.scanner-placeholder::after { content: ''; position: absolute; width: min(68%, 214px); height: 2px; top: 50%; background: #38bdf8; box-shadow: 0 0 12px #38bdf8; animation: oni-scan 3s ease-in-out infinite alternate; }
+@keyframes oni-scan { from { transform: translateY(-90px); } to { transform: translateY(90px); } }
+.scanner-stage:has(video) .scanner-placeholder { display: none; }
+.scanner-stage [hidden], .scanner-result[hidden], .scanner-result [hidden] { display: none !important; }
+.scanner-status { color: #94a3b8; font-size: .9rem; overflow-wrap: anywhere; }
+.scanner-status.text-danger { color: #f87171 !important; }
+.scanner-status.text-success { color: #4ade80 !important; }
+.scanner-result { padding: 16px; margin: 16px 0; border: 1px solid #38bdf855; border-radius: 12px; background: #0c2030; overflow-wrap: anywhere; }
+.scanner-result p { margin-bottom: 12px; }
+.scanner-result.text-danger { border-color: #ef444466; background: #29151c; }
+.scanner-result.text-success { border-color: #22c55e66; background: #10271f; }
+.scanner-panel .btn, #formCodigoManual .btn, #consultarTicket { border-radius: 9px; font-weight: 600; transition: background-color .18s, border-color .18s; }
+.scanner-panel .btn-primary { background: #0284c7; border-color: #0284c7; color: white; }
+.scanner-panel .btn-primary:hover:not(:disabled) { background: #0369a1; border-color: #38bdf8; }
+#imagenQr, #codigoManual { background: #080d17; border-color: #334155; color: #e2e8f0; border-radius: 9px; }
+#imagenQr:focus, #codigoManual:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px #38bdf826; }
+#imagenQr::file-selector-button { background: #17263a; color: #e2e8f0; }
+#codigoManual { font-family: monospace; font-size: .85rem; }
+#formCodigoManual label, .scanner-panel label { color: #cbd5e1; font-size: .9rem; }
+@media (max-width: 576px) { .scanner-stage { min-height: 260px; } .scanner-panel .btn { flex: 1 1 auto; } }
+@media (prefers-reduced-motion: reduce) { .scanner-placeholder::after { animation: none; } .scanner-panel .btn { transition: none; } }

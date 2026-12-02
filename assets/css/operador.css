@@ -1,0 +1,45 @@
+/* ONI ESTACIONAMIENTO - Estacion de trabajo. Cargar despues de dashboard.css y CSS del modulo. */
+:root{--op-bg:#080d17;--op-panel:#101b2c;--op-line:#263a50;--op-accent:#38bdf8;--op-muted:#a1b2c8;--op-text:#e2e8f0}
+body{background:radial-gradient(ellipse at 90% 0%,#142c45 0%,transparent 48%),var(--op-bg);color:var(--op-text);min-height:100vh}
+.sidebar-operador{background:linear-gradient(170deg,#111e30,#080d17 75%);border-right:1px solid var(--op-line)}
+.sidebar-operador .sidebar-brand span{color:var(--op-accent)}
+.sidebar-operador .menu-title{color:var(--op-muted);font-size:.68rem;letter-spacing:.08em}
+.sidebar-operador .menu-link{border:1px solid transparent;border-radius:10px;transition:background .18s,color .18s,border-color .18s}
+.sidebar-operador .menu-link:not(.disabled):hover,.sidebar-operador .menu-link.active{background:#12334b;color:#7dd3fc;border-color:#23516b}
+.sidebar-operador .menu-link.active{box-shadow:inset 3px 0 #38bdf8}
+.sidebar-operador .menu-link.disabled{opacity:.45;pointer-events:none}
+.sidebar-operador .logout-link{color:#fb7185}
+.topbar-operador{background:rgba(12,23,39,.94);border-bottom:1px solid var(--op-line);backdrop-filter:blur(12px)}
+.topbar-operador .user-avatar{background:#153a55;color:#7dd3fc}
+.topbar-operador .system-clock{font-variant-numeric:tabular-nums}
+.dashboard-content{min-width:0;color:var(--op-text)}
+.dashboard-content .section-tag{color:#7dd3fc;letter-spacing:.09em}
+.dashboard-content .welcome-section h1{font-weight:700;letter-spacing:-.035em}
+.dashboard-content .panel,.dashboard-content .stat-card{background:linear-gradient(145deg,rgba(20,34,53,.96),rgba(12,21,35,.95));border:1px solid var(--op-line);border-radius:16px;box-shadow:0 8px 24px #0002;min-width:0}
+.dashboard-content .stat-card{transition:transform .18s,border-color .18s;overflow-wrap:anywhere}
+.dashboard-content .stat-card:hover{transform:translateY(-2px);border-color:#3b6480}
+.dashboard-content .stat-card.green{border-top:2px solid #34d399}.dashboard-content .stat-card.blue{border-top:2px solid #38bdf8}.dashboard-content .stat-card.yellow{border-top:2px solid #fbbf24}.dashboard-content .stat-card.purple{border-top:2px solid #a78bfa}
+.dashboard-content .text-secondary,.dashboard-content .text-muted{color:var(--op-muted)!important}
+.dashboard-content .text-success{color:#4ade80!important}.dashboard-content .text-warning{color:#fbbf24!important}.dashboard-content .text-danger{color:#fb7185!important}
+.dashboard-content .form-control,.dashboard-content .form-select,.modal-oni .form-control,.modal-oni .form-select{background-color:#0a1423;color:var(--op-text);border-color:#34485f;border-radius:9px;color-scheme:dark}
+.dashboard-content .form-control::placeholder,.modal-oni .form-control::placeholder{color:#8498b0}
+.dashboard-content .form-control:focus,.dashboard-content .form-select:focus,.modal-oni .form-control:focus{border-color:var(--op-accent);box-shadow:0 0 0 .2rem #38bdf82b}
+.dashboard-content .form-control::file-selector-button{background:#203b52;color:var(--op-text);border-color:#34485f}
+.dashboard-content .btn,.modal-oni .btn{border-radius:9px;font-weight:500;transition:background .18s,box-shadow .18s}
+.dashboard-content .btn-info,.dashboard-content .btn-primary{background:#38bdf8;border-color:#38bdf8;color:#071421}
+.dashboard-content .btn-info:hover,.dashboard-content .btn-primary:hover{background:#7dd3fc;border-color:#7dd3fc;box-shadow:0 0 16px #38bdf833}
+.dashboard-content .table-dark{--bs-table-bg:transparent;--bs-table-color:#e2e8f0;--bs-table-border-color:#263a50;--bs-table-hover-bg:#172d43;--bs-table-hover-color:#f1f5f9}
+.dashboard-content .table thead th{color:#a8c5dc;font-size:.78rem;letter-spacing:.025em;white-space:nowrap}
+.dashboard-content .table td{vertical-align:middle}.dashboard-content .table-responsive{border-radius:10px}
+.dashboard-content .espacio-registro{min-height:90px}
+#lectorAsistencia{background:#030711;display:flex;flex-direction:column;justify-content:center;min-height:180px;max-width:100%;position:relative}
+#lectorAsistencia video,#lectorAsistencia img,#lectorAsistencia canvas{max-width:100%;object-fit:contain}
+#estadoAsistencia{color:var(--op-muted);overflow-wrap:anywhere}
+.dashboard-content .grafica-reporte{position:relative;min-width:0;max-width:100%}
+.modal-oni{background:#101b2c;color:var(--op-text);border:1px solid var(--op-line);border-radius:16px}.modal-oni .modal-header,.modal-oni .modal-footer{border-color:var(--op-line)}.modal-oni .btn-close{filter:invert(1) grayscale(1)}
+.dashboard-content .dashboard-footer{color:var(--op-muted)}
+:focus-visible{outline:2px solid #7dd3fc;outline-offset:3px}
+@media(max-width:767.98px){.dashboard-content .panel{padding:1rem!important}.dashboard-content .welcome-section h1{font-size:1.65rem}.topbar-operador .system-status{display:none}.topbar-operador .user-profile strong{max-width:105px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}.dashboard-content .stat-card{border-radius:12px}.dashboard-content .table{font-size:.85rem}}
+@media(max-width:420px){.topbar-operador .system-clock{display:none}.dashboard-content .stat-card .fs-3{font-size:1.25rem!important}}
+@media(prefers-reduced-motion:reduce){.sidebar-operador .menu-link,.dashboard-content .stat-card,.dashboard-content .btn{transition:none}.dashboard-content .stat-card:hover{transform:none}}
+@media print{body{background:#fff!important}.sidebar-operador,.topbar-operador{display:none!important}.main-content{margin:0!important}.dashboard-content .panel,.dashboard-content .stat-card{box-shadow:none}.modal-oni .ticket-imprimible{background:#fff;color:#111}}

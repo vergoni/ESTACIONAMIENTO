@@ -1,0 +1,39 @@
+/* ONI ESTACIONAMIENTO - Gestion de pagos */
+.filtros-pagos label { color: #94a3b8; font-size: .82rem; margin-bottom: .45rem; }
+.filtros-pagos .form-control, .filtros-pagos .form-select {
+ background-color: #0b1220; color: #e2e8f0; border: 1px solid #233149; border-radius: 8px; min-height: 42px; color-scheme: dark;
+}
+.filtros-pagos .form-control::placeholder { color: #94a3b8; }
+.filtros-pagos .form-control:focus, .filtros-pagos .form-select:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px #38bdf81a; }
+.filtros-pagos .form-select { --bs-form-select-bg-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%2394a3b8' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3E%3C/svg%3E"); }
+.grafica-pagos { margin: 0; padding: 18px 8px 12px; min-height: 180px; border: 1px solid #233149; border-radius: 12px; background: repeating-linear-gradient(to top, transparent 0, transparent 39px, #23314966 39px, #23314966 40px), #0b1220; }
+.grafica-pagos > .col { min-width: 0; }
+.grafica-pagos small { display: block; font-size: clamp(.6rem, 1vw, .85rem); color: #94a3b8; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.grafica-pagos small:first-child { color: #bae6fd; font-weight: 600; }
+.grafica-pagos .barra-pago { background: linear-gradient(180deg,#38bdf8,#0369a1) !important; max-width: 72px; box-shadow: 0 0 12px #38bdf81a; transition: filter .18s ease; }
+.grafica-pagos .barra-pago:hover { filter: brightness(1.25); }
+.tabla-pagos { --bs-table-bg: transparent; --bs-table-color: #e2e8f0; --bs-table-border-color: #233149; --bs-table-hover-bg: #17263a; --bs-table-hover-color: #f1f5f9; margin-bottom: 0; min-width: 720px; vertical-align: middle; font-size: .88rem; }
+.tabla-pagos thead th { background: #0b1220; color: #94a3b8; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; padding: 14px 12px; }
+.tabla-pagos tbody td { padding: 13px 12px; }
+.tabla-pagos tbody td:first-child { color: #7dd3fc; font-weight: 600; }
+.tabla-pagos tbody td:nth-child(5) { color: #4ade80; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tabla-pagos tr[data-estado="Cancelado"] td:nth-child(5) { color: #f87171; }
+.tabla-pagos .badge { font-weight: 500; padding: .45rem .65rem; }
+.tabla-pagos .text-bg-success { background: #22c55e22 !important; color: #86efac !important; border: 1px solid #22c55e55; }
+.tabla-pagos .text-bg-danger { background: #ef444422 !important; color: #fca5a5 !important; border: 1px solid #ef444455; }
+.tabla-pagos .btn-outline-info, .welcome-section .btn-outline-info { border-color: #38bdf866; color: #7dd3fc; border-radius: 8px; }
+.tabla-pagos .btn-outline-info:hover, .welcome-section .btn-outline-info:hover { background: #38bdf8; color: #080d17; }
+#resumenFiltro { color: #94a3b8; font-size: .85rem; margin: 8px 0 14px; }
+#sinPagos td { color: #94a3b8; padding: 28px; }
+#sinPagos[hidden], #listaPagos tr[hidden] { display: none !important; }
+#modalPago .modal-oni { background: #101827; color: #e2e8f0; border: 1px solid #233149; border-radius: 15px; box-shadow: 0 18px 60px #0008; }
+#modalPago .modal-header { border-color: #233149; padding: 18px 22px; }
+#modalPago .modal-title { color: #7dd3fc; font-weight: 600; }
+#modalPago .modal-body { padding: 22px; }
+#detallePago { margin-bottom: 0; }
+#detallePago dt, #detallePago dd { padding-top: 9px; padding-bottom: 9px; margin-bottom: 0; border-bottom: 1px solid #233149; overflow-wrap: anywhere; }
+#detallePago dt { color: #94a3b8; font-weight: 500; }
+#detallePago dd { font-variant-numeric: tabular-nums; }
+.dashboard-content .stat-card h2 { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+@media(max-width: 576px) { .grafica-pagos { padding: 12px 3px; } .grafica-pagos .row { gap: 2px; } .grafica-pagos small { font-size: .6rem; } .dashboard-content .stat-card h2 { font-size: 1.25rem; } }
+@media(prefers-reduced-motion: reduce) { .grafica-pagos .barra-pago { transition: none; } }

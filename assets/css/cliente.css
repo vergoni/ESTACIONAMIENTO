@@ -1,0 +1,48 @@
+/* ONI ESTACIONAMIENTO | Panel del cliente. Cargar despues de dashboard.css. */
+:root{--cli-bg:#080d17;--cli-panel:#101b2c;--cli-line:#263a50;--cli-accent:#38bdf8;--cli-muted:#a1b2c8;--cli-text:#e2e8f0}
+body{background:radial-gradient(ellipse at 90% 0%,#142c45 0%,transparent 48%),var(--cli-bg);color:var(--cli-text);min-height:100vh}
+.sidebar-cliente{background:linear-gradient(170deg,#111e30,#080d17 75%);border-right:1px solid var(--cli-line)}
+.sidebar-cliente .sidebar-brand span{color:var(--cli-accent)}
+.sidebar-cliente .menu-title{color:var(--cli-muted);letter-spacing:.08em;font-size:.68rem}
+.sidebar-cliente .menu-link{border:1px solid transparent;border-radius:10px;transition:background .18s,color .18s,border-color .18s}
+.sidebar-cliente .menu-link:not(.disabled):hover,.sidebar-cliente .menu-link.active{background:#12334b;color:#7dd3fc;border-color:#23516b}
+.sidebar-cliente .menu-link.active{box-shadow:inset 3px 0 #38bdf8}
+.sidebar-cliente .menu-link.disabled{opacity:.45;pointer-events:none}
+.sidebar-cliente .logout-link{color:#fb7185}
+.topbar-cliente{background:rgba(12,23,39,.94);border-bottom:1px solid var(--cli-line);backdrop-filter:blur(12px)}
+.topbar-cliente .user-avatar{background:#153a55;color:#7dd3fc}
+.topbar-cliente .system-clock,.cliente-contador{font-variant-numeric:tabular-nums}
+.dashboard-content{min-width:0;color:var(--cli-text)}
+.dashboard-content .section-tag{color:#7dd3fc;letter-spacing:.09em}
+.dashboard-content .welcome-section h1{font-weight:700;letter-spacing:-.035em}
+.dashboard-content .panel,.dashboard-content .stat-card{background:linear-gradient(145deg,#142235,#0c1523);border:1px solid var(--cli-line);border-radius:16px;box-shadow:0 8px 24px #0002;min-width:0}
+.dashboard-content .stat-card{overflow-wrap:anywhere;transition:transform .18s,border-color .18s}
+.dashboard-content .stat-card:hover{transform:translateY(-2px);border-color:#3b6480}
+.stat-card.green{border-top:2px solid #34d399}.stat-card.blue{border-top:2px solid #38bdf8}.stat-card.yellow{border-top:2px solid #fbbf24}.stat-card.purple{border-top:2px solid #a78bfa}
+.dashboard-content .text-secondary,.dashboard-content .text-muted,.dashboard-content small{color:var(--cli-muted)!important}
+.dashboard-content .text-success{color:#4ade80!important}.dashboard-content .text-warning{color:#fbbf24!important}.dashboard-content .text-danger{color:#fb7185!important}
+.dashboard-content .form-control,.dashboard-content .form-select{background-color:#0a1423;color:var(--cli-text);border-color:#34485f;border-radius:9px;color-scheme:dark}
+.dashboard-content .form-control::placeholder{color:#8498b0}
+.dashboard-content .form-control:focus,.dashboard-content .form-select:focus{border-color:var(--cli-accent);box-shadow:0 0 0 .2rem #38bdf82b}
+.dashboard-content .form-control::file-selector-button{background:#203b52;color:var(--cli-text);border-color:#34485f}
+.dashboard-content .btn,.modal-oni .btn{border-radius:9px;font-weight:500;transition:background .18s,box-shadow .18s}
+.dashboard-content .btn-info,.dashboard-content .btn-primary{background:#38bdf8;border-color:#38bdf8;color:#071421}
+.dashboard-content .btn-info:hover,.dashboard-content .btn-primary:hover{background:#7dd3fc;border-color:#7dd3fc;box-shadow:0 0 16px #38bdf833}
+.dashboard-content .table-dark{--bs-table-bg:transparent;--bs-table-color:#e2e8f0;--bs-table-border-color:#263a50;--bs-table-hover-bg:#172d43;--bs-table-hover-color:#f1f5f9}
+.dashboard-content .table thead th{color:#a8c5dc;font-size:.78rem;white-space:nowrap}
+.dashboard-content .table td{vertical-align:middle}.dashboard-content .table-responsive{border-radius:10px}
+.cliente-estancia,.cliente-vehiculo,.dashboard-content .border.rounded{background:#0b1727;border-color:var(--cli-line)!important;overflow-wrap:anywhere}
+.cliente-vehiculo{transition:border-color .18s}.cliente-vehiculo:hover{border-color:#38bdf8!important}
+.cliente-acceso{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45rem;min-height:100px}
+.cliente-contador{color:#7dd3fc;font-weight:700}.dashboard-content .progress{background:#233149;height:8px}.dashboard-content .progress-bar{background:#38bdf8}
+#credencialImprimible{border:1px solid #38708d;border-radius:20px;background:linear-gradient(155deg,#17344b,#0b1423);box-shadow:0 12px 32px #0004}
+#credencialImprimible h2{font-weight:800;letter-spacing:.12em;color:#7dd3fc}#credencialImprimible img{width:230px;max-width:100%;height:auto;object-fit:contain}
+#codigoCredencial,#codigoCliente{font-family:monospace;letter-spacing:.025em}
+#lectorCliente{background:#030711;border-radius:12px;overflow:hidden;max-width:100%;margin-bottom:.75rem}#lectorCliente:empty{min-height:100px;border:1px dashed #34485f}#lectorCliente video,#lectorCliente img,#lectorCliente canvas{max-width:100%;object-fit:contain}#estadoLectorCliente{color:var(--cli-muted);overflow-wrap:anywhere}
+.modal-oni{background:#101b2c;color:var(--cli-text);border:1px solid var(--cli-line);border-radius:16px}.modal-oni .modal-header,.modal-oni .modal-footer{border-color:var(--cli-line)}
+.dashboard-content .dashboard-footer{color:var(--cli-muted)}
+.sidebar-cliente a:focus-visible,.dashboard-content :focus-visible{outline:2px solid #7dd3fc;outline-offset:3px}
+@media(max-width:767.98px){.dashboard-content .panel{padding:1rem!important}.dashboard-content .welcome-section h1{font-size:1.65rem}.topbar-cliente .system-status{display:none}.topbar-cliente .user-profile strong{max-width:105px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}.dashboard-content .stat-card{border-radius:12px}.dashboard-content .table{font-size:.85rem}}
+@media(max-width:420px){.topbar-cliente .system-clock{display:none}.dashboard-content .stat-card .fs-3{font-size:1.25rem!important}.cliente-acceso{min-height:85px}}
+@media(prefers-reduced-motion:reduce){.sidebar-cliente .menu-link,.dashboard-content .stat-card,.dashboard-content .btn,.cliente-vehiculo{transition:none}.dashboard-content .stat-card:hover{transform:none}}
+@media print{#credencialImprimible{background:#fff!important;color:#111!important;box-shadow:none!important}#credencialImprimible h2{color:#111!important}.ticket-imprimible{background:#fff!important;color:#111!important}}

@@ -1,0 +1,76 @@
+<?php
+require_once __DIR__.'/../includes/auth.php';
+require_once __DIR__.'/../config/database.php';
+verificarRol('Administrador');
+$_SESSION['csrf_operadores'] ??= bin2hex(random_bytes(32));
+function h($v){return htmlspecialchars((string)$v,ENT_QUOTES,'UTF-8');}
+function campo($k){return is_string($_POST[$k]??null)?trim($_POST[$k]):'';}
+function fechaValida($s){$d=DateTime::createFromFormat('!Y-m-d',$s);return $d && $d->format('Y-m-d')===$s;}
+function token(){return '<input type="hidden" name="csrf_token" value="'.h($_SESSION['csrf_operadores']).'">';}
+function consulta($pdo,$sql,$args=[]){$q=$pdo->prepare($sql);$q->execute($args);return $q;}
+$error='';
+if($_SERVER['REQUEST_METHOD']==='POST'){
+ try{
+  if(!hash_equals($_SESSION['csrf_operadores'],campo('csrf_token')))throw new RuntimeException('Solicitud no valida.');
+  $a=campo('accion');$id=filter_var(campo('id_operador'),FILTER_VALIDATE_INT);
+  $pdo->beginTransaction();
+  if($a!=='crear'){
+   $o=consulta($pdo,'SELECT * FROM operadores WHERE id_operador=? FOR UPDATE',[$id])->fetch();
+   if(!$o)throw new RuntimeException('Operador no encontrado.');
+   $uid=$o['id_usuario'];
+  }
+  if(in_array($a,['crear','editar'],true)){
+   $nombre=campo('nombre');$usuario=campo('usuario');$numero=campo('numero_empleado');$tel=campo('telefono');$correo=campo('correo');$fecha=campo('fecha_contratacion');$pass=is_string($_POST['contrasena']??null)?$_POST['contrasena']:'';
+   if(!$nombre||mb_strlen($nombre)>100||!preg_match('/^[A-Za-z0-9_.-]{3,50}$/D',$usuario)||!$numero||mb_strlen($numero)>20||mb_strlen($tel)>15||mb_strlen($correo)>100||($correo&&!filter_var($correo,FILTER_VALIDATE_EMAIL))||!fechaValida($fecha))throw new RuntimeException('Revisa los datos del operador.');
+   if(($a==='crear'||$pass!=='')&&(strlen($pass)<8||strlen($pass)>72))throw new RuntimeException('La contraseña debe tener entre 8 y 72 bytes.');
+   if($a==='crear'){
+    $rol=consulta($pdo,"SELECT id_rol FROM roles WHERE nombre='Operador'")->fetchColumn();if(!$rol)throw new RuntimeException('Rol Operador no encontrado.');
+    consulta($pdo,'INSERT INTO usuarios(id_rol,nombre,usuario,contrasena) VALUES(?,?,?,?)',[$rol,$nombre,$usuario,password_hash($pass,PASSWORD_DEFAULT)]);$uid=$pdo->lastInsertId();
+    consulta($pdo,'INSERT INTO operadores(id_usuario,numero_empleado,telefono,correo,codigo_qr,fecha_contratacion) VALUES(?,?,?,?,?,?)',[$uid,$numero,$tel?:null,$correo?:null,bin2hex(random_bytes(24)),$fecha]);
+   }else{
+    consulta($pdo,'UPDATE usuarios SET nombre=?,usuario=? WHERE id_usuario=?',[$nombre,$usuario,$uid]);
+    if($pass!=='')consulta($pdo,'UPDATE usuarios SET contrasena=? WHERE id_usuario=?',[password_hash($pass,PASSWORD_DEFAULT),$uid]);
+    consulta($pdo,'UPDATE operadores SET numero_empleado=?,telefono=?,correo=?,fecha_contratacion=? WHERE id_operador=?',[$numero,$tel?:null,$correo?:null,$fecha,$id]);
+   }
+  }elseif($a==='estado'){
+   $estado=$o['estado']==='Activo'?'Inactivo':'Activo';
+   consulta($pdo,'UPDATE operadores SET estado=? WHERE id_operador=?',[$estado,$id]);consulta($pdo,'UPDATE usuarios SET estado=? WHERE id_usuario=?',[$estado,$uid]);
+  }elseif($a==='asignar'){
+   $turno=filter_var(campo('id_turno'),FILTER_VALIDATE_INT);$inicio=campo('fecha_inicio');$fin=campo('fecha_fin');
+   if($o['estado']!=='Activo'||!fechaValida($inicio)||$inicio<$o['fecha_contratacion']||($fin!==''&&(!fechaValida($fin)||$fin<$inicio)))throw new RuntimeException('Operador o fechas no validos.');
+   if(!consulta($pdo,"SELECT id_turno FROM turnos WHERE id_turno=? AND estado='Activo'",[$turno])->fetchColumn())throw new RuntimeException('Turno no disponible.');
+   if(consulta($pdo,"SELECT COUNT(*) FROM asignaciones_turno WHERE id_operador=? AND fecha_inicio<=? AND (fecha_fin IS NULL OR fecha_fin>=?)",[$id,$fin?:'9999-12-31',$inicio])->fetchColumn())throw new RuntimeException('Ya existe una asignacion en esas fechas.');
+   consulta($pdo,'INSERT INTO asignaciones_turno(id_operador,id_turno,fecha_inicio,fecha_fin) VALUES(?,?,?,?)',[$id,$turno,$inicio,$fin?:null]);
+  }elseif($a==='finalizar'){
+   $asig=filter_var(campo('id_asignacion'),FILTER_VALIDATE_INT);$fin=campo('fecha_fin');
+   $r=consulta($pdo,"SELECT * FROM asignaciones_turno WHERE id_asignacion=? AND id_operador=? AND estado='Activa' FOR UPDATE",[$asig,$id])->fetch();
+   if(!$r||!fechaValida($fin)||$fin<$r['fecha_inicio']||($r['fecha_fin']!==null&&$fin>$r['fecha_fin'])||$fin>date('Y-m-d'))throw new RuntimeException('Fecha de finalizacion no valida.');
+   if(consulta($pdo,"SELECT COUNT(*) FROM asistencias WHERE id_asignacion=? AND (fecha>? OR estado_turno='En curso')",[$asig,$fin])->fetchColumn())throw new RuntimeException('Existen asistencias posteriores o un turno en curso.');
+   consulta($pdo,"UPDATE asignaciones_turno SET fecha_fin=?,estado='Finalizada' WHERE id_asignacion=?",[$fin,$asig]);
+  }elseif($a==='eliminar'){
+   if(consulta($pdo,'SELECT COUNT(*) FROM asignaciones_turno WHERE id_operador=?',[$id])->fetchColumn())throw new RuntimeException('No se puede eliminar un operador con historial de turnos. Desactivalo.');
+   consulta($pdo,'DELETE FROM operadores WHERE id_operador=?',[$id]);consulta($pdo,'DELETE FROM usuarios WHERE id_usuario=?',[$uid]);
+  }else throw new RuntimeException('Accion no valida.');
+  $pdo->commit();header('Location: operadores.php?ok=1');exit;
+ }catch(Throwable $e){if($pdo->inTransaction())$pdo->rollBack();$error=$e instanceof PDOException?'No se pudo guardar: revisa duplicados o relaciones existentes.':($e instanceof RuntimeException?$e->getMessage():'Error al procesar la solicitud.');}
+}
+$operadores=$pdo->query('SELECT o.*,u.nombre,u.usuario FROM operadores o JOIN usuarios u ON u.id_usuario=o.id_usuario ORDER BY o.id_operador DESC')->fetchAll();
+$turnos=$pdo->query("SELECT * FROM turnos WHERE estado='Activo' ORDER BY hora_entrada")->fetchAll();
+$asignaciones=[];foreach($pdo->query('SELECT a.*,t.nombre AS turno FROM asignaciones_turno a JOIN turnos t ON t.id_turno=a.id_turno ORDER BY a.fecha_inicio DESC')->fetchAll() as $r)$asignaciones[$r['id_operador']][]=$r;
+?>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ONI ESTACIONAMIENTO | Operadores</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"><link rel="stylesheet" href="../assets/css/dashboard.css"><link rel="stylesheet" href="../assets/css/operadores.css">
+<link rel="stylesheet" href="../assets/css/oni-noir.css?v=31">
+</head><body>
+<?php require __DIR__.'/../includes/sidebar.php';?><main class="main-content"><?php require __DIR__.'/../includes/header.php';?><div class="dashboard-content">
+<div class="welcome-section"><div class="section-tag">CONTROL DE PERSONAL</div><h1>Gestión de operadores</h1><p>Administra cuentas, credenciales y asignaciones de turnos.</p></div>
+<?php if($error):?><div class="alert alert-danger"><?=h($error)?></div><?php elseif(isset($_GET['ok'])):?><div class="alert alert-success">Operación completada.</div><?php endif;?>
+<div class="row g-3 mb-4"><?php $activos=count(array_filter($operadores,fn($o)=>$o['estado']==='Activo'));foreach(['Total'=>count($operadores),'Activos'=>$activos,'Inactivos'=>count($operadores)-$activos,'Turnos disponibles'=>count($turnos)] as $label=>$n):?><div class="col-md-3"><div class="stat-card blue"><i class="bi bi-person-badge stat-icon"></i><span><?=h($label)?></span><h2><?=$n?></h2></div></div><?php endforeach;?></div>
+<section class="panel"><div class="panel-heading"><h5>Operadores registrados</h5><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalOperador">+ Nuevo operador</button></div><div class="row g-2 mb-3"><div class="col-md-8"><input id="buscarOperador" class="form-control" placeholder="Buscar nombre, usuario o empleado"></div><div class="col-md-4"><select id="filtroEstado" class="form-select"><option value="">Todos los estados</option><option>Activo</option><option>Inactivo</option></select></div></div>
+<div class="table-responsive"><table class="table table-dark table-hover align-middle tabla-operadores"><thead><tr><th>Empleado</th><th>Cuenta</th><th>Contacto</th><th>Turnos</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="listaOperadores">
+<?php foreach($operadores as $o):?><tr data-estado="<?=h($o['estado'])?>"><td><?=h($o['nombre'])?><small class="d-block"><?=h($o['numero_empleado'])?> · <?=h($o['fecha_contratacion'])?></small></td><td><?=h($o['usuario'])?></td><td><?=h($o['correo'])?><small class="d-block"><?=h($o['telefono'])?></small></td><td><?php foreach($asignaciones[$o['id_operador']]??[] as $r):?><div class="mb-2"><?=h($r['turno'])?> <small><?=h($r['fecha_inicio'])?> — <?=h($r['fecha_fin']??'Sin límite')?> · <?=h($r['estado'])?></small><?php if($r['estado']==='Activa'):?><form method="post" class="d-flex gap-1 mt-1"><?=token()?><input type="hidden" name="accion" value="finalizar"><input type="hidden" name="id_operador" value="<?=h($o['id_operador'])?>"><input type="hidden" name="id_asignacion" value="<?=h($r['id_asignacion'])?>"><input type="date" class="form-control form-control-sm" name="fecha_fin" required min="<?=h($r['fecha_inicio'])?>" max="<?=h(min(date('Y-m-d'),$r['fecha_fin']??date('Y-m-d')))?>"><button class="btn btn-outline-warning btn-sm">Finalizar</button></form><?php endif;?></div><?php endforeach;?></td><td><span class="badge <?=$o['estado']==='Activo'?'text-bg-success':'text-bg-secondary'?>"><?=h($o['estado'])?></span></td><td><div class="d-flex flex-wrap gap-1"><button class="btn btn-outline-info btn-sm" data-bs-toggle="modal" data-bs-target="#modalOperador" data-id="<?=h($o['id_operador'])?>" <?php foreach(['nombre','usuario','numero_empleado','telefono','correo','fecha_contratacion'] as $k):?> data-<?=str_replace('_','-',$k)?>="<?=h($o[$k])?>"<?php endforeach;?> title="Editar"><i class="bi bi-pencil"></i></button><button class="btn btn-outline-info btn-sm" data-bs-toggle="modal" data-bs-target="#modalAsignar" data-id="<?=h($o['id_operador'])?>" title="Asignar turno" <?=$o['estado']!=='Activo'?'disabled':''?>><i class="bi bi-clock"></i></button><button class="btn btn-outline-info btn-sm" data-bs-toggle="modal" data-bs-target="#modalQR" data-codigo="<?=h($o['codigo_qr'])?>" title="Identificador QR"><i class="bi bi-qr-code"></i></button><?php foreach(['estado'=>'arrow-repeat','eliminar'=>'trash'] as $a=>$icon):?><button class="btn btn-sm <?=$a==='estado'?'btn-outline-warning':'btn-outline-danger'?>" data-bs-toggle="modal" data-bs-target="#modalConfirmar" data-id="<?=h($o['id_operador'])?>" data-accion="<?=$a?>" data-estado="<?=h($o['estado'])?>" title="<?=$a?>"><i class="bi bi-<?=$icon?>"></i></button><?php endforeach;?></div></td></tr><?php endforeach;?></tbody></table><p id="sinOperadores" hidden>No hay resultados.</p></div></section><footer class="dashboard-footer">ONI ESTACIONAMIENTO | Gestión de operadores</footer></div></main>
+<div class="modal fade" id="modalOperador" tabindex="-1" data-bs-theme="dark"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content modal-oni"><form method="post"><?=token()?><input type="hidden" name="accion" id="accionOperador" value="crear"><input type="hidden" name="id_operador" id="idOperador"><div class="modal-header"><h5 id="tituloOperador">Nuevo operador</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body row g-3">
+<?php foreach(['nombre'=>['Nombre','text',100,true],'usuario'=>['Usuario','text',50,true],'numero_empleado'=>['Número de empleado','text',20,true],'telefono'=>['Teléfono','tel',15,false],'correo'=>['Correo','email',100,false],'fecha_contratacion'=>['Fecha de contratación','date',null,true],'contrasena'=>['Contraseña','password',72,true]] as $k=>[$label,$type,$max,$req]):?><div class="col-md-6"><label class="form-label" for="op_<?=$k?>"><?=h($label)?></label><input class="form-control" id="op_<?=$k?>" name="<?=$k?>" type="<?=$type?>" <?=$max?'maxlength="'.$max.'"':''?> <?=$req?'required':''?> <?=$k==='contrasena'?'minlength="8" autocomplete="new-password"':''?>></div><?php endforeach;?><small>Al editar, deja la contraseña vacía para conservarla.</small></div><div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-primary">Guardar</button></div></form></div></div></div>
+<div class="modal fade" id="modalAsignar" tabindex="-1" data-bs-theme="dark"><div class="modal-dialog modal-dialog-centered"><div class="modal-content modal-oni"><form method="post"><?=token()?><input type="hidden" name="accion" value="asignar"><input type="hidden" name="id_operador" id="idAsignar"><div class="modal-header"><h5>Asignar turno</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><label class="form-label">Turno</label><select class="form-select mb-3" name="id_turno" required><option value="">Seleccionar</option><?php foreach($turnos as $t):?><option value="<?=h($t['id_turno'])?>"><?=h($t['nombre'])?> (<?=h($t['hora_entrada'])?> — <?=h($t['hora_salida'])?>)</option><?php endforeach;?></select><label class="form-label">Inicio</label><input type="date" name="fecha_inicio" id="inicioAsignar" class="form-control mb-3" required><label class="form-label">Fin (opcional)</label><input type="date" name="fecha_fin" id="finAsignar" class="form-control"></div><div class="modal-footer"><button class="btn btn-primary">Asignar</button></div></form></div></div></div>
+<div class="modal fade" id="modalQR" tabindex="-1" data-bs-theme="dark"><div class="modal-dialog modal-dialog-centered"><div class="modal-content modal-oni"><div class="modal-header"><h5>Identificador de credencial</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><label for="codigoOperador" class="form-label">Código de credencial</label><input id="codigoOperador" class="form-control" readonly></div></div></div></div>
+<div class="modal fade" id="modalConfirmar" tabindex="-1" data-bs-theme="dark"><div class="modal-dialog modal-dialog-centered"><div class="modal-content modal-oni"><form method="post"><?=token()?><input type="hidden" name="accion" id="accionConfirmar"><input type="hidden" name="id_operador" id="idConfirmar"><div class="modal-header"><h5>Confirmar operación</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body" id="mensajeConfirmar"></div><div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button><button id="botonConfirmar" class="btn btn-danger" disabled>Confirmar</button></div></form></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="../assets/js/dashboard.js"></script><script src="../assets/js/operadores.js"></script><script src="../assets/js/oni-dust.js?v=31" defer></script></body></html>

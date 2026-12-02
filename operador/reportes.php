@@ -1,0 +1,42 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../includes/auth.php';
+verificarRol('Operador');
+require_once __DIR__.'/../config/database.php';
+require_once __DIR__.'/../modules/asistencia_service.php';
+function h($v): string { return htmlspecialchars((string)$v, ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8'); }
+function dinero($v): string { return '$'.number_format((float)$v,2); }
+function opReporte(PDO $pdo,int $uid,array $get): array {
+    $o=asistenciaOperador($pdo,$uid);
+    $hoy=(string)$pdo->query('SELECT CURDATE()')->fetchColumn();
+    $desde=$get['desde']??date('Y-m-d',strtotime($hoy.' -6 days')); $hasta=$get['hasta']??$hoy;
+    foreach([$desde,$hasta] as $v) { if(!is_string($v)||!preg_match('/^\d{4}-\d{2}-\d{2}$/D',$v)||!checkdate((int)substr($v,5,2),(int)substr($v,8,2),(int)substr($v,0,4))) throw new InvalidArgumentException('Fecha incorrecta.'); }
+    if($desde>$hasta || (new DateTimeImmutable($desde))->diff(new DateTimeImmutable($hasta))->days>366) throw new InvalidArgumentException('Selecciona un intervalo valido de hasta 367 dias.');
+    $scope=function(string $user,string $time): string { return "$user=? AND EXISTS (SELECT 1 FROM asistencias s JOIN asignaciones_turno a ON a.id_asignacion=s.id_asignacion WHERE a.id_operador=? AND s.fecha BETWEEN ? AND ? AND s.estado IN ('Asistencia','Retardo') AND s.entrada_real IS NOT NULL AND $time >= GREATEST(s.entrada_real,s.entrada_programada) AND $time <= LEAST(COALESCE(s.salida_real,NOW()),s.salida_programada,NOW()))"; };
+    $args=[$uid,$o['id_operador'],$desde,$hasta];
+    $query=function(string $sql) use($pdo,$args): array { $q=$pdo->prepare($sql); $q->execute($args); return $q->fetchAll(PDO::FETCH_ASSOC); };
+    $entrada=$scope('r.id_usuario_entrada','r.entrada'); $salida=$scope('r.id_usuario_salida','r.salida'); $pago=$scope('p.id_usuario','p.fecha_pago');
+    $e=$query("SELECT COUNT(*) n FROM registros r WHERE $entrada AND r.estado_registro<>'Cancelado'")[0]['n'];
+    $s=$query("SELECT COUNT(*) n FROM registros r WHERE $salida AND r.estado_registro='Finalizado'")[0]['n'];
+    $p=$query("SELECT COALESCE(SUM(p.monto),0) total,COALESCE(SUM(CASE WHEN p.concepto='Excedente' THEN p.monto ELSE 0 END),0) excedente FROM pagos p WHERE $pago AND p.estado='Pagado'")[0];
+    $ingresos=$query("SELECT DATE(p.fecha_pago) fecha,SUM(p.monto) total FROM pagos p WHERE $pago AND p.estado='Pagado' GROUP BY DATE(p.fecha_pago) ORDER BY fecha");
+    $base=' FROM registros r JOIN vehiculos v ON v.id_vehiculo=r.id_vehiculo ';
+    $sql="SELECT r.folio,v.placa,r.entrada fecha,'Entrada' concepto,NULL monto $base WHERE $entrada AND r.estado_registro<>'Cancelado' UNION ALL SELECT r.folio,v.placa,r.salida,'Salida',NULL $base WHERE $salida AND r.estado_registro='Finalizado' UNION ALL SELECT r.folio,v.placa,p.fecha_pago,p.concepto,p.monto FROM pagos p JOIN registros r ON r.id_registro=p.id_registro JOIN vehiculos v ON v.id_vehiculo=r.id_vehiculo WHERE $pago AND p.estado='Pagado' ORDER BY fecha DESC LIMIT 5001";
+    $q=$pdo->prepare($sql); $q->execute(array_merge($args,$args,$args)); $filas=$q->fetchAll(PDO::FETCH_ASSOC); $truncado=count($filas)>5000; if($truncado) array_pop($filas);
+    return compact('desde','hasta','e','s','p','ingresos','filas','truncado','o');
+}
+if(defined('ONI_REPORTE_SOLO_DATOS')) return;
+$error='';
+try { $d=opReporte($pdo,(int)$_SESSION['id_usuario'],$_GET); } catch(InvalidArgumentException $ex) { $error=$ex->getMessage(); $d=opReporte($pdo,(int)$_SESSION['id_usuario'],[]); } catch(RuntimeException $ex) { http_response_code(403); exit('Operador no disponible.'); }
+?>
+<!doctype html><html lang="es" data-bs-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mis reportes | ONI ESTACIONAMIENTO</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"><link href="../assets/css/dashboard.css" rel="stylesheet"><link href="../assets/css/reportes.css" rel="stylesheet"><link href="../assets/css/operador.css" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/oni-noir.css?v=31">
+</head><body>
+<?php require __DIR__.'/../includes/sidebar_operador.php'; ?><main class="main-content"><?php require __DIR__.'/../includes/header_operador.php'; ?><div class="dashboard-content">
+<section class="welcome-section mb-4"><span class="section-tag">RENDIMIENTO INDIVIDUAL</span><h1>Mis reportes</h1><p>Operaciones realizadas durante tus propios turnos registrados.</p></section>
+<?php if($error): ?><div class="alert alert-warning"><?=h($error)?> Se muestran las fechas predeterminadas.</div><?php endif; ?>
+<section class="panel mb-4"><div class="panel-heading"><h2>Fechas de los turnos</h2></div><form method="get" class="row g-3 filtros-reportes" id="formReporte"><?php foreach(['desde'=>'Desde','hasta'=>'Hasta'] as $k=>$label): ?><div class="col-md-4"><label class="form-label" for="<?=$k?>"><?=$label?></label><input class="form-control" type="date" id="<?=$k?>" name="<?=$k?>" value="<?=h($d[$k])?>" required></div><?php endforeach; ?><div class="col-12 d-flex gap-2 flex-wrap"><button class="btn btn-info">Aplicar filtros</button><a class="btn btn-outline-light" href="reportes.php">Limpiar</a><?php if(is_file(__DIR__.'/reporte_pdf.php') && filesize(__DIR__.'/reporte_pdf.php')>0): ?><a class="btn btn-outline-info" href="<?=h('reporte_pdf.php?'.http_build_query(['desde'=>$d['desde'],'hasta'=>$d['hasta']]))?>">Exportar PDF</a><?php endif; ?></div></form><p class="small mt-3 mb-0">Los turnos nocturnos se incluyen por su fecha de inicio.</p></section>
+<div class="row g-3 mb-4"><?php foreach([['Entradas',$d['e'],'car-front','blue'],['Salidas',$d['s'],'box-arrow-right','purple'],['Recaudacion',dinero($d['p']['total']),'wallet2','green'],['Excedentes',dinero($d['p']['excedente']),'clock','yellow']] as [$label,$val,$icon,$color]): ?><div class="col-6 col-xl-3"><div class="stat-card <?=$color?>"><i class="bi bi-<?=$icon?>"></i><p><?=h($label)?></p><h2><?=h($val)?></h2></div></div><?php endforeach; ?></div>
+<section class="panel mb-4"><div class="panel-heading"><h2>Mis ingresos por fecha de pago</h2></div><div class="grafica-reporte" style="height:280px"><canvas id="graficaIngresos" role="img" aria-label="Ingresos por fecha"></canvas></div><p id="avisoGraficas" class="small"></p></section>
+<section class="panel"><div class="panel-heading"><h2>Mis movimientos</h2></div><?php if($d['truncado']): ?><div class="alert alert-warning">Se muestran 5000 movimientos. Los totales incluyen todos los resultados.</div><?php endif; ?><div class="table-responsive"><table class="table table-dark table-hover tabla-reportes"><thead><tr><th>Fecha</th><th>Folio</th><th>Placa</th><th>Movimiento</th><th>Cobro</th></tr></thead><tbody><?php foreach($d['filas'] as $r): ?><tr><td><?=h($r['fecha'])?></td><td><?=h($r['folio'])?></td><td><?=h($r['placa'])?></td><td><?=h($r['concepto'])?></td><td><?= $r['monto']===null?'—':h(dinero($r['monto'])) ?></td></tr><?php endforeach; ?><?php if(!$d['filas']): ?><tr><td colspan="5" class="text-center">No hay movimientos en tus turnos seleccionados.</td></tr><?php endif; ?></tbody></table></div></section><footer class="dashboard-footer">ONI ESTACIONAMIENTO | Pagos simulados</footer></div></main>
+<script type="application/json" id="datosReportes"><?=json_encode($d['ingresos'],JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT)?></script><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script><script src="../assets/js/dashboard.js"></script><script src="../assets/js/operador.js"></script><script>const datos=JSON.parse(document.getElementById('datosReportes').textContent);if(window.Chart&&datos.length){new Chart(document.getElementById('graficaIngresos'),{type:'bar',data:{labels:datos.map(x=>x.fecha),datasets:[{label:'Ingresos MXN',data:datos.map(x=>Number(x.total)),backgroundColor:'#38bdf8'}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true}}}});}else{document.getElementById('avisoGraficas').textContent=datos.length?'Grafica no disponible.':'Sin ingresos en el periodo.';}</script><script src="../assets/js/oni-dust.js?v=31" defer></script></body></html>

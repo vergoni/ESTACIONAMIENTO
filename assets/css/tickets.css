@@ -1,0 +1,80 @@
+/* ONI ESTACIONAMIENTO - Comprobantes digitales */
+.tabla-tickets {
+    --bs-table-bg: transparent;
+    --bs-table-color: #e2e8f0;
+    --bs-table-border-color: #233149;
+    --bs-table-hover-bg: #17253a;
+    vertical-align: middle;
+    margin-bottom: 0;
+    min-width: 850px;
+}
+.tabla-tickets th {
+    color: #94a3b8;
+    font-size: .76rem;
+    text-transform: uppercase;
+    letter-spacing: .045em;
+    white-space: nowrap;
+}
+.tabla-tickets td { padding: .85rem .65rem; font-size: .88rem; }
+.tabla-tickets td:first-child { color: #7dd3fc; font-weight: 600; }
+.tabla-tickets td:nth-child(5) { color: #86efac; font-weight: 700; white-space: nowrap; }
+.tabla-tickets td:nth-child(7) { font-weight: 600; }
+.tabla-tickets tr[data-estado="Valido"] td:nth-child(7) { color: #4ade80; }
+.tabla-tickets tr[data-estado="Utilizado"] td:nth-child(7) { color: #38bdf8; }
+.tabla-tickets tr[data-estado="Cancelado"] td:nth-child(7) { color: #f87171; }
+.tabla-tickets tr[data-estado="Sin ticket"] td:nth-child(7) { color: #fbbf24; }
+.tabla-tickets .btn { white-space: nowrap; border-radius: 8px; transition: background-color .15s, color .15s; }
+.tabla-tickets form { margin: 0; }
+#buscarTicket, #filtroTicket {
+    background-color: #0b1220;
+    border: 1px solid #233149;
+    color: #e2e8f0;
+    border-radius: 9px;
+    min-height: 44px;
+}
+#buscarTicket::placeholder { color: #94a3b8; }
+#buscarTicket:focus, #filtroTicket:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56,189,248,.14); }
+#sinTickets td { color: #94a3b8; padding: 2rem; }
+#modalTicket .modal-oni { background: #101827; color: #e2e8f0; border: 1px solid #233149; border-radius: 16px; }
+#modalTicket .modal-header, #modalTicket .modal-footer { border-color: #233149; }
+#modalTicket .modal-body { padding: 1.25rem; background: #0b1220; }
+.ticket-imprimible {
+    width: 100%; max-width: 360px; margin: 0 auto;
+    padding: 22px 18px; background: #fff; color: #111827;
+    border-radius: 3px; text-align: center;
+    font-family: Arial, sans-serif; font-size: 13px;
+    box-shadow: 0 5px 18px rgba(0,0,0,.22);
+    overflow-wrap: anywhere;
+}
+.ticket-imprimible h2 { font-size: 28px; font-weight: 900; letter-spacing: 2px; margin: 0 0 5px; color: #111827; }
+.ticket-imprimible p { color: #374151; margin: 0 0 12px; }
+#detalleTicket { margin: 14px 0; padding: 12px 0; border-top: 1px dashed #9ca3af; border-bottom: 1px dashed #9ca3af; text-align: left; }
+#detalleTicket dt, #detalleTicket dd { color: #111827 !important; margin-bottom: 8px; font-size: 12px; padding: 0 4px; }
+#detalleTicket dt { font-weight: 500; }
+#detalleTicket dd { text-align: right; font-weight: 700; }
+#imagenQrTicket { display: block; width: 180px; height: 180px; max-width: 100%; object-fit: contain; margin: 12px auto; background: #fff; }
+#imagenQrTicket[hidden], #avisoQrTicket[hidden], .tabla-tickets tr[hidden] { display: none !important; }
+#avisoQrTicket { color: #991b1b; }
+@media (max-width: 576px) {
+    #modalTicket .modal-body { padding: .75rem; }
+    .ticket-imprimible { padding: 16px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .tabla-tickets .btn { transition: none; } }
+@media print {
+ @page { margin: 3mm; }
+ html, body { background:#fff!important; color:#000!important; color-scheme:light!important; height:auto!important; overflow:visible!important; margin:0!important; padding:0!important; }
+ body > *:not(#modalTicket) { display:none!important; }
+ body #modalTicket { position:static!important; display:block!important; overflow:visible!important; width:auto!important; height:auto!important; opacity:1!important; padding:0!important; }
+ body #modalTicket .modal-dialog { display:block!important; transform:none!important; margin:0!important; max-width:none!important; min-height:0!important; }
+ body #modalTicket .modal-content, body #modalTicket .modal-body { display:block!important; background:#fff!important; border:0!important; padding:0!important; box-shadow:none!important; backdrop-filter:none!important; }
+ #modalTicket .modal-header, #modalTicket .modal-footer { display:none!important; }
+ body #ticketImprimible { box-sizing:border-box; width:100%; max-width:54mm; margin:0 auto!important; padding:1mm!important; background:#fff!important; color:#000!important; box-shadow:none!important; border:0!important; border-radius:0!important; break-inside:avoid; font-family:Arial,sans-serif!important; font-size:8pt; line-height:1.15; text-align:center; }
+ #ticketImprimible h2 { font-size:10pt!important; letter-spacing:0!important; margin:0 0 1mm!important; color:#000!important; }
+ #ticketImprimible p { font-size:7pt!important; margin:0 0 1mm!important; color:#000!important; }
+ #detalleTicket { display:grid!important; grid-template-columns:32% 68%; gap:0; margin:1mm 0!important; padding:1mm 0!important; border-color:#777!important; }
+ #detalleTicket dt,#detalleTicket dd { width:auto!important; max-width:none!important; font-size:8pt!important; line-height:1.15!important; margin:0!important; padding:.55mm 0!important; color:#000!important; overflow-wrap:anywhere; }
+ #detalleTicket hr { grid-column:1/-1; margin:1mm 0!important; width:100%; }
+ #detalleTicket .ticket-print-extra { display:none!important; }
+ #imagenQrTicket { width:30mm!important; height:30mm!important; margin:1mm auto!important; }
+ #imagenQrTicket[hidden],#avisoQrTicket[hidden] {display:none!important;}
+}
